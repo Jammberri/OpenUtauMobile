@@ -42,7 +42,9 @@ jobs:
             -r ios-arm64 \
             -p:CheckEolWorkloads=false \
             -p:EnableCodeSigning=false \
-            -p:ArchiveOnBuild=false
+            -p:ArchiveOnBuild=false \
+            -p:PublishTrimmed=false \
+            -p:RunAOTCompilation=false
           mkdir -p Payload
           cp -r OpenUtauMobile/bin/Release/net9.0-ios/ios-arm64/publish/*.app Payload/
           zip -r OpenUtauMobile.ipa Payload
