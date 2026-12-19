@@ -16,11 +16,15 @@ jobs:
         with:
           dotnet-version: '9.0.x'
 
+      - name: Pin .NET 9 SDK
+        run: dotnet new globaljson --sdk-version $(dotnet --version) --force
+
       - name: Install workloads & restore
         run: |
           dotnet workload install ios android
           dotnet restore OpenUtauMobile/OpenUtauMobile.csproj \
             -p:TargetFramework=net9.0-ios \
+            -p:TargetPlatformVersion=18.0 \
             -p:CheckEolWorkloads=false
 
       - name: Build unsigned IPA
@@ -29,6 +33,7 @@ jobs:
             --no-restore \
             -f net9.0-ios \
             -c Release \
+            -p:TargetPlatformVersion=18.0 \
             -p:RuntimeIdentifier=ios-arm64 \
             -p:CheckEolWorkloads=false \
             -p:EnableCodeSigning=false \
