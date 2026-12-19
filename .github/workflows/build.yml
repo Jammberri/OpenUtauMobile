@@ -17,7 +17,7 @@ jobs:
           dotnet-version: '9.0.x'
 
       - name: Install iOS workload
-        run: sudo dotnet workload install ios
+        run: dotnet workload install ios
 
       - name: Build unsigned IPA
         run: |
@@ -25,12 +25,14 @@ jobs:
             -f net9.0-ios \
             -c Release \
             -p:RuntimeIdentifier=ios-arm64 \
-            -p:BuildIpa=true \
-            -p:CodesignKey="" \
-            -p:CodesignProvision=""
+            -p:EnableCodeSigning=false \
+            -p:ArchiveOnBuild=false
+          mkdir -p Payload
+          cp -r OpenUtauMobile/bin/Release/net9.0-ios/ios-arm64/publish/*.app Payload/
+          zip -r OpenUtauMobile.ipa Payload
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: OpenUtauMobile-IPA
-          path: '**/*.ipa'
+          path: OpenUtauMobile.ipa
