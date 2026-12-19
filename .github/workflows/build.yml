@@ -7,24 +7,22 @@ jobs:
   build:
     runs-on: macos-15
 
-    env:
-      DOTNET_MULTILEVEL_LOOKUP: 0
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup .NET 9
-        id: dotnet
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.x'
 
+      - name: Remove .NET 11 so .NET 9 is forced
+        run: |
+          rm -rf /Users/runner/.dotnet/sdk/11* /Users/runner/.dotnet/sdk/10*
+          dotnet --version
+
       - name: Install workloads & restore
         run: |
-          export DOTNET_ROOT="${{ steps.dotnet.outputs.dotnet-path }}"
-          export PATH="$DOTNET_ROOT:$PATH"
-          dotnet --info
           dotnet workload install ios android
           dotnet restore OpenUtauMobile/OpenUtauMobile.csproj \
             -p:TargetFramework=net9.0-ios \
@@ -32,8 +30,6 @@ jobs:
 
       - name: Build unsigned IPA
         run: |
-          export DOTNET_ROOT="${{ steps.dotnet.outputs.dotnet-path }}"
-          export PATH="$DOTNET_ROOT:$PATH"
           dotnet publish OpenUtauMobile/OpenUtauMobile.csproj \
             --no-restore \
             -f net9.0-ios \
