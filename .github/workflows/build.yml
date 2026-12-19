@@ -43,7 +43,7 @@ jobs:
             -p:CheckEolWorkloads=false \
             -p:EnableCodeSigning=false \
             -p:ArchiveOnBuild=false \
-            -p:PublishTrimmed=false \
+            -p:MtouchLink=None \
             -p:RunAOTCompilation=false
           mkdir -p Payload
           cp -r OpenUtauMobile/bin/Release/net9.0-ios/ios-arm64/publish/*.app Payload/
