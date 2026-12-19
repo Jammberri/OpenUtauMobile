@@ -23,7 +23,7 @@ jobs:
 
       - name: Install workloads & restore
         run: |
-          dotnet workload install ios android
+          dotnet workload install maui-ios maui-android
           dotnet restore OpenUtauMobile/OpenUtauMobile.csproj \
             -p:TargetFramework=net9.0-ios \
             -p:CheckEolWorkloads=false
