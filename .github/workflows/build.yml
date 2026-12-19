@@ -45,12 +45,9 @@ jobs:
             -p:ArchiveOnBuild=false \
             -p:MtouchLink=None \
             -p:RunAOTCompilation=false
-          mkdir -p Payload
-          cp -r OpenUtauMobile/bin/Release/net9.0-ios/ios-arm64/publish/*.app Payload/
-          zip -r OpenUtauMobile.ipa Payload
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: OpenUtauMobile-IPA
-          path: OpenUtauMobile.ipa
+          path: '**/*.ipa'
