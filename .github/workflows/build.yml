@@ -25,16 +25,16 @@ jobs:
         run: |
           dotnet workload install maui-ios maui-android
           dotnet restore OpenUtauMobile/OpenUtauMobile.csproj \
+            -r ios-arm64 \
             -p:TargetFramework=net9.0-ios \
             -p:CheckEolWorkloads=false
 
       - name: Build unsigned IPA
         run: |
           dotnet publish OpenUtauMobile/OpenUtauMobile.csproj \
-            --no-restore \
             -f net9.0-ios \
             -c Release \
-            -p:RuntimeIdentifier=ios-arm64 \
+            -r ios-arm64 \
             -p:CheckEolWorkloads=false \
             -p:EnableCodeSigning=false \
             -p:ArchiveOnBuild=false
